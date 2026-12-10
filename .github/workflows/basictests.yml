@@ -1,0 +1,30 @@
+name: Basic Tests
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Test 1 - Valid boundary (Expect PASS)
+        run: |
+          res=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+          echo "$res"
+          [ "$res" = "PASS" ]
+
+      - name: Test 2 - Mobile 11 chars (Expect FAIL)
+        run: |
+          res=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+          echo "$res"
+          [ "$res" = "FAIL" ]
+
+      - name: Test 3 - Name 16 chars (Expect FAIL)
+        run: |
+          res=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+          echo "$res"
+          [ "$res" = "FAIL" ]
