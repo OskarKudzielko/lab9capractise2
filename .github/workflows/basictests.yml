@@ -2,7 +2,7 @@ name: Basic Tests
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, test ]
 
 jobs:
   lab9-basic-tests:
@@ -23,8 +23,8 @@ jobs:
           echo "$res"
           [ "$res" = "FAIL" ]
 
-      - name: Test 3 - Name 16 chars (Expect FAIL)
+      - name: Test 3 - Name 16 chars now passes under 20 limit (Expect PASS)
         run: |
           res=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
           echo "$res"
-          [ "$res" = "FAIL" ]
+          [ "$res" = "PASS" ]
